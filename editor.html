@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171715"><title>Editor del menú | Plantilla</title>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="editor.css">
+  <script src="config.js" defer></script><script src="menu.js" defer></script><script src="editor.js" defer></script>
+</head>
+<body class="editor-body">
+  <header class="editor-header"><a class="brand" href="index.html"><span class="brand-mark">R</span><span class="brand-copy"><strong>EDITOR DE MENÚ</strong><small>CONFIGURACIÓN DEL NEGOCIO</small></span></a><a class="button button-secondary" href="index.html" target="_blank" rel="noopener">Abrir sitio ↗</a></header>
+  <main class="editor-main">
+    <div class="editor-intro"><span class="eyebrow">PANEL LOCAL · NO NECESITA PROGRAMACIÓN</span><h1>Actualiza tu menú<span class="accent-dot">.</span></h1><p>Edita los datos en formularios. Guarda una copia en este navegador y descarga los archivos listos para sustituir en la web publicada.</p></div>
+    <div class="editor-warning"><strong>Antes de publicar:</strong> este editor trabaja con archivos locales. No cambia automáticamente la web en internet. Después de exportar, tendrás que subir y reemplazar <code>config.js</code> y/o <code>menu.js</code> en el alojamiento del sitio.</div>
+    <form id="settingsForm" class="editor-panel">
+      <div class="editor-panel-title"><div><span class="eyebrow">01 / IDENTIDAD Y CONTACTO</span><h2>Datos del negocio</h2></div></div>
+      <div class="editor-fields">
+        <label>Nombre del negocio<input name="name" required></label>
+        <label>Subtítulo<input name="subtitle"></label>
+        <label>Texto pequeño de portada<input name="heroKicker"></label>
+        <label>Título de portada<input name="heroTitle" placeholder="Tu próximo|rollo favorito."><small>Separa con | el texto que aparecerá en cursiva.</small></label>
+        <label class="field-wide">Descripción de portada<textarea name="heroDescription" rows="2"></textarea></label>
+        <label class="field-wide">URL de imagen de portada<input name="heroImage" type="url"></label>
+        <label>Texto alternativo de imagen<input name="heroImageAlt"></label>
+        <label>Texto sobre la foto<input name="heroImageCaption"></label>
+        <label>Color principal<input name="accentColor" type="color" value="#e85d3f"></label>
+        <label>WhatsApp (solo dígitos)<input name="whatsapp" inputmode="numeric" placeholder="521XXXXXXXXXX"><small>Incluye código de país; nunca agregues +, espacios ni guiones.</small></label>
+        <label>Teléfono visible<input name="phoneDisplay"></label>
+        <label>Dirección<input name="address"></label>
+        <label>Enlace de Google Maps<input name="mapUrl" type="url"></label>
+        <label class="field-wide">Texto de ubicación<textarea name="businessDescription" rows="2"></textarea></label>
+        <label>Frase del pie de página<input name="footerText"></label>
+        <label class="checkbox-field"><input name="showDemoNotice" type="checkbox"> Mostrar aviso de contenido de demostración</label>
+        <label class="field-wide">Categorías (una por coma)<input name="categories" placeholder="Todos, Favoritos, Rollos, Entradas, Bebidas"><small>Usa exactamente los mismos nombres que asignarás a los productos.</small></label>
+        <label class="field-wide">Horarios (una línea por día)<textarea name="hours" rows="3" placeholder="Lunes | Cerrado&#10;Martes a domingo | 1:00 pm – 10:00 pm"></textarea><small>Formato: Día | Horario</small></label>
+      </div>
+      <div class="editor-actions"><button class="button button-primary" type="submit">Guardar datos en este navegador</button><span id="settingsStatus" class="editor-status" role="status"></span></div>
+    </form>
+
+    <section class="editor-panel">
+      <div class="editor-panel-title product-editor-title"><div><span class="eyebrow">02 / CARTA DEL RESTAURANTE</span><h2>Productos</h2><p>Precios en pesos mexicanos. Cada producto puede tener sus propias opciones y extras; usa fotografías alojadas en una URL pública.</p></div><button class="button button-secondary" id="addProduct" type="button">＋ Agregar producto</button></div>
+      <div id="editorProducts" class="editor-products"></div><div class="editor-option-guide"><strong>Ejemplos de opciones</strong><p><b>Preparación:</b> elegir una · Empanizado | 0 · Sin empanizar | 0</p><p><b>Extras:</b> elegir varias · Queso crema extra | 15 · Tampico extra | 20</p><p><b>Quitar ingredientes:</b> elegir varias · Sin pepino | 0 · Sin aguacate | 0</p><p>Las bebidas también pueden tener opciones como tamaño, hielo o tipo de leche. Si el producto no necesita opciones, deja su lista vacía. Puedes permitir una nota libre como “salsa aparte”.</p></div>
+      <div class="editor-actions editor-bottom-actions"><button class="button button-primary" id="saveAll" type="button">Guardar todos los cambios</button><span id="productStatus" class="editor-status" role="status"></span></div>
+    </section>
+
+    <section class="editor-panel export-panel"><div><span class="eyebrow">03 / PUBLICAR LOS CAMBIOS</span><h2>Descargar archivos actualizados</h2><p>Exporta los dos archivos y reemplázalos en la carpeta de tu sitio. El diseño no necesita cambios cuando solo actualizas datos o productos.</p></div><div class="export-buttons"><button class="button button-primary" id="exportConfig" type="button">Descargar config.js</button><button class="button button-secondary" id="exportMenu" type="button">Descargar menu.js</button></div><p class="export-footnote">Se recomienda guardar una copia de los archivos anteriores antes de reemplazarlos.</p></section>
+    <footer class="editor-footer">Editor de contenido local · No envía datos a ningún servidor.</footer>
+  </main>
+  <div class="toast" id="editorToast" role="status" aria-live="polite"></div>
+</body>
+</html>
