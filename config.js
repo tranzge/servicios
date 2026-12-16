@@ -12,7 +12,7 @@ window.RESTAURANT_CONFIG = {
   heroImageAlt: "",
   heroImageCaption: "FOTOGRAFÍAS REALES DEL MENÚ · PRÓXIMAMENTE",
   accentColor: "#d9272e",
-  whatsapp: "", // Agregar el WhatsApp real del negocio antes de publicar
+  whatsapp: "6624682717", // Agregar el WhatsApp real del negocio antes de publicar
   phoneDisplay: "Teléfono por confirmar",
   address: "Dirección por confirmar",
   mapUrl: "https://maps.google.com/", // Reemplazar por el enlace exacto del mapa
