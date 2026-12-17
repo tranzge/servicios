@@ -12,9 +12,9 @@ window.RESTAURANT_CONFIG = {
   heroImageAlt: "",
   heroImageCaption: "FOTOGRAFÍAS REALES DEL MENÚ · PRÓXIMAMENTE",
   accentColor: "#d9272e",
-  whatsapp: "", // Obligatorio para habilitar pedidos: código de país + número, solo dígitos
-  phoneDisplay: "Teléfono por confirmar",
-  address: "Dirección por confirmar",
+  whatsapp: "6624682717", // Obligatorio para habilitar pedidos: código de país + número, solo dígitos
+  phoneDisplay: "6621234567",
+  address: "Calle de la Felicidad #420",
   mapUrl: "", // Opcional; si está vacío se oculta el enlace Cómo llegar
   businessDescription: "Consulta nuestros horarios y ubicación antes de visitarnos.",
   footerText: "Rollos, bombas y antojos.",
