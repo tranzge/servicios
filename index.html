@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171717"><meta name="description" content="Explora el menú de Baby Sushi y arma tu pedido.">
+  <title>BABY SUSHI · Pedidos</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script><script src="menu.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="#inicio" aria-label="Baby Sushi inicio"><span class="brand-mark">B</span><span class="brand-copy"><strong id="brandName">BABY SUSHI</strong><small id="brandSubtitle">SUSHI · BONELESS · BABY COMBOS</small></span></a>
+  <button class="header-cart" id="openCart" type="button" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H6M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm7 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg><b id="headerCartCount">0</b></button>
+</header>
+<main id="inicio">
+  <section class="welcome">
+    <div class="welcome-top"><span id="openDot" class="open-dot is-unknown"></span><span id="heroKicker">BABY SUSHI · MENÚ</span><span id="storeStatusLabel" class="store-status-label" role="status" aria-live="polite">Horario por confirmar</span></div>
+    <h1 id="heroTitle">¿Qué se te<br><em>antoja hoy?</em></h1>
+    <p id="heroDescription">Rollos, Baby Bombas, Kattani y combos. Arma tu pedido sin complicarte.</p>
+    <div class="welcome-art" id="heroVisual"><img id="heroImage" alt="" hidden><div id="heroIllustration" class="hero-illustration" aria-hidden="true"><div class="art-sun"></div><div class="art-label">ROLL · BOMB · REPEAT</div><div class="art-plate"><span class="roll r1"></span><span class="roll r2"></span><span class="roll r3"></span><span class="roll r4"></span><span class="roll r5"></span></div></div></div>
+  </section>
+  <section class="menu-section" id="menu">
+    <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="menuSearch" type="search" aria-label="Buscar productos e ingredientes del menú" placeholder="¿Qué estás buscando?" autocomplete="off"><kbd>/</kbd></label>
+    <div class="category-wrap"><div class="category-list" id="categoryList" role="group" aria-label="Categorías del menú"></div></div>
+    <div class="quick-filter-wrap"><span>Filtrar por</span><div class="quick-filter-list" id="quickFilterList" role="group" aria-label="Filtros rápidos"></div></div>
+    <div class="menu-head"><div><span class="eyebrow">PARA EL ANTOJO</span><h2 id="productSectionTitle">Los favoritos</h2></div><span id="productCountLabel">Productos</span></div>
+    <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    <div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>No encontramos ese platillo</h3><p>Prueba otro nombre o categoría.</p><button class="text-button" id="clearSearch" type="button">Ver todo el menú</button></div>
+    <p class="demo-note" id="demoNote">Fotografías temporales de referencia. Se reemplazarán por fotografías reales del restaurante antes de publicar.</p>
+  </section>
+  <section class="business-info" id="informacion"><div class="info-title"><span class="eyebrow">BABY SUSHI</span><h2>Lo hacemos<br>por el antojo.</h2><p id="businessDescription">Consulta ubicación y horarios antes de visitarnos.</p></div><div class="business-info-grid"><article class="info-card"><span>⌖</span><h3>Ubicación</h3><p id="businessAddress">Dirección por confirmar</p><a id="mapLink" href="#" target="_blank" rel="noopener">Cómo llegar ↗</a></article><article class="info-card"><span>◷</span><h3>Horarios</h3><div id="businessHours" class="hours-list"><p>Horarios por confirmar.</p></div></article><article class="info-card"><span>✆</span><h3>Contacto</h3><p id="businessPhone">Teléfono por confirmar</p><a id="contactLink" href="#">Contactar ↗</a></article></div></section>
+</main>
+<footer class="site-footer"><span id="footerText">Rollos, bombas y antojos.</span><span>© <span id="currentYear"></span> <span id="footerCopyrightName">BABY SUSHI</span></span></footer>
+<div class="mobile-bottom-bar" id="mobileBottomBar" hidden><div><small id="mobileCartCount">0 productos</small><strong id="mobileCartTotal">$0</strong></div><button class="button button-primary" id="mobileOpenCart" type="button">Ver carrito <span>→</span></button></div>
+<div class="modal-backdrop" id="productModal" hidden><section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalProductName" aria-describedby="modalProductDescription" tabindex="-1"><button class="modal-close" data-close="productModal" type="button" aria-label="Cerrar">×</button><img id="modalProductImage" alt=""><div class="product-modal-content"><span id="modalProductCategory" class="eyebrow"></span><h2 id="modalProductName" tabindex="-1"></h2><p id="modalProductDescription"></p><div id="modalOptions"></div><label class="product-note" id="modalNoteWrap" for="modalProductNote" hidden><span id="modalNoteLabel">Instrucciones especiales (opcional)</span><textarea id="modalProductNote" rows="2" maxlength="300" placeholder="Ej. salsa aparte, sin cebollín..."></textarea></label><div class="modal-add-row"><div><small>Precio</small><strong id="modalProductPrice"></strong></div><div class="quantity-stepper"><button id="modalQtyMinus" type="button" aria-label="Restar cantidad">−</button><span id="modalQty">1</span><button id="modalQtyPlus" type="button" aria-label="Agregar cantidad">+</button></div></div><button class="button button-primary modal-add-button" id="addToCart" type="button">Agregar al carrito <span id="modalAddPrice"></span></button></div></section></div>
+<div class="modal-backdrop" id="cartModal" hidden><section class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-describedby="cartDisclaimer" tabindex="-1"><div class="cart-heading"><div><span class="eyebrow">REVISAR</span><h2 id="cartTitle" tabindex="-1">Tu pedido</h2></div><button class="modal-close in-flow" data-close="cartModal" type="button" aria-label="Cerrar">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-empty" id="cartEmpty"><div class="empty-bag">＋</div><h3>Tu carrito está vacío</h3><p>Agrega algo rico del menú para continuar.</p><button class="button button-secondary" id="continueShopping" type="button">Volver al menú</button></div><div class="cart-summary" id="cartSummary" hidden>
+<div class="checkout-fields" id="checkoutFields">
+  <h3>Datos para tu pedido</h3>
+  <label>Tu nombre<input id="customerName" type="text" autocomplete="name" required maxlength="80" placeholder="¿A nombre de quién?"></label>
+  <label>Teléfono de contacto<input id="customerPhone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="22" placeholder="10 dígitos o con código de país" required></label>
+  <fieldset class="delivery-choice"><legend>¿Cómo lo recibes?</legend><label><input type="radio" name="orderType" value="Recoger" checked> Recoger en sucursal</label><label><input type="radio" name="orderType" value="Domicilio"> A domicilio</label></fieldset>
+  <label id="deliveryAddressWrap" hidden>Dirección de entrega<textarea id="deliveryAddress" rows="2" maxlength="250" autocomplete="street-address" placeholder="Calle, número y colonia"></textarea></label>
+  <label id="deliveryReferencesWrap" hidden>Referencias para encontrar el domicilio<textarea id="deliveryReferences" rows="2" maxlength="180" placeholder="Entre calles, color de casa, local cercano..."></textarea></label>
+  <label>Forma de pago<select id="paymentMethod"></select></label>
+  <label>Indicaciones generales (opcional)<textarea id="orderInstructions" rows="2" maxlength="250" placeholder="Ej. llegar por la puerta lateral..."></textarea></label>
+</div>
+<div class="summary-line"><span>Subtotal estimado de productos</span><strong id="cartSubtotal">$0</strong></div>
+<div class="summary-line shipping-line" id="shippingLine" hidden><span>Costo de envío</span><strong>Por cotizar</strong></div>
+<div class="hours-status" id="hoursStatus" role="status"></div>
+<p class="cart-disclaimer" id="cartDisclaimer">El restaurante confirmará disponibilidad y el total final por WhatsApp.</p>
+<p class="whatsapp-config-notice" id="whatsappConfigNotice" hidden>El WhatsApp del restaurante todavía no está configurado. No es posible enviar pedidos hasta agregar el número real.</p>
+<button class="button button-primary checkout-button" id="sendWhatsApp" type="button">Enviar pedido por WhatsApp ↗</button>
+<section class="prepared-order-notice" id="preparedOrderNotice" hidden aria-live="polite">
+  <span class="eyebrow">PEDIDO PREPARADO</span>
+  <strong id="preparedOrderFolio"></strong>
+  <p id="preparedOrderStatus"></p>
+  <button class="button button-secondary" id="openWhatsAppAgain" type="button">Volver a abrir WhatsApp</button>
+  <button class="button button-secondary" id="copyPreparedOrder" type="button">Copiar texto del pedido</button>
+  <button class="button button-primary" id="markMessageSent" type="button">Marcar mensaje como enviado</button>
+  <button class="text-button" id="startNewOrder" type="button" hidden>Empezar otro pedido</button>
+</section>
+<button class="text-button clear-cart" id="clearCart" type="button">Vaciar carrito</button></div></section></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
